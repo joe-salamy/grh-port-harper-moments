@@ -1,0 +1,49 @@
+zeta-moments
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes the following third-party material.
+
+1. PrimeNumberTheoremAnd/Mathlib/ (62 files) is copied without change from PrimeNumberTheoremAnd,
+   https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
+   471f10c8164d59ed782680c5cd5d884e632e43c9, licensed under the Apache License, Version 2.0. Copyright (c) 2024
+   James Sundstrom, (c) 2025 Stefan Kebekus, (c) 2026 Matteo Cipollina, (c) 2026 Robby Sneiderman, as stated in the
+   headers of the files; the files without a header are covered by that repository's licence, a copy of which is
+   PrimeNumberTheoremAnd/LICENSE. That repository has no NOTICE file.
+
+2. ZetaMoments/Upstream.lean takes the name and type of one theorem, riemannHypothesis : RiemannHypothesis, from
+   grh/src/Main.lean of https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+   Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0, and declares it as an axiom
+   (changed: the keyword theorem is replaced by axiom and the proof is left out). The NOTICE file of that work
+   (grh/NOTICE) reads:
+
+       GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+       Copyright 2026 Anthropic, PBC
+
+       This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+       This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+       types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+       This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+       (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+       dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+       pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+       under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+       mhuisi).
+
+       Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+       (copyright the Mathlib authors, Apache License, Version 2.0).
+       See ATTRIBUTION.md.
+
+3. The definition moment in ZetaMoments/Statement.lean follows RiemannZetaMoments.moment in
+   FormalConjectures/Paper/RiemannZetaMoments.lean of https://github.com/google-deepmind/formal-conjectures, commit
+   c0d98e1bb71da3e5788acea0b8486cb7494c3b7f, Copyright 2026 The Formal Conjectures Authors, licensed under the Apache
+   License, Version 2.0 (changed: names written out in full, spacing). That repository has no NOTICE file.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches them from their public repositories at the revisions pinned in
+lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible under the
+Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021 mhuisi).

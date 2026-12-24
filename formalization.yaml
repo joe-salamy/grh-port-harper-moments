@@ -1,0 +1,73 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Sharp conditional bounds for moments of the Riemann zeta function: Theorem 1, unconditional",
+    "description": "For every fixed real k > 0, the 2k-th moment of the Riemann zeta function on the critical line satisfies ∫_T^{2T} |ζ(1/2+it)|^{2k} dt ≤ C_k T (log T)^{k²} for all large T, and likewise ∫_0^T |ζ(1/2+it)|^{2k} dt ≤ C_k T (log T)^{k²} for all T ≥ 2, with a constant depending only on k. Harper proved the first bound assuming the Riemann Hypothesis. The Lean theorems have no such hypothesis: the conditional argument is applied to a Lean proof of the Riemann Hypothesis taken from a dependency. The conditional argument is ported from ToukoUrsin/zeta-moments.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11M06"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sharp conditional bounds for moments of the Riemann zeta function",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Theorem 1. The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted",
+      "location": "https://arxiv.org/abs/1305.4618"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/ToukoUrsin/zeta-moments/tree/99c80b785807fef90d80ebc20e7f540f4fe40504",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. The files under ClaimProof/ (130 Lean files) are taken from this repository (Apache-2.0), whose 62 files in PrimeNumberTheoremAnd/Mathlib/ come, according to its NOTICE, from AlexKontorovich/PrimeNumberTheoremAnd at commit 471f10c8164d59ed782680c5cd5d884e632e43c9. Ignoring module headers, imports and blank lines, 129 files match the commit; the exception is ZetaMoments/Upstream.lean, where the axiom riemannHypothesis is now a theorem obtained from the Lean proof of the Riemann Hypothesis in the dependency. ClaimProof.lean is new and applies the repository's conditional theorems to that proof. Some vendored comments and the copied NOTICE still call the Riemann Hypothesis an axiom; that describes the source repository, not this proof."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Theorem 1",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "The paper allows k ≥ 0; the claim takes k > 0, leaving out k = 0, where the integral is just the length of the interval and the bound is trivial. The claim adds a version on [0, T] for all T ≥ 2, which the paper's theorem does not state; it follows from the bound on [T, 2T] by summing over dyadic intervals. The paper's 'for all large T' is written as 'for all T ≥ T₀', where T₀ may depend on k. The paper's Theorem 2, on moments of quadratic Dirichlet L-functions, is not claimed."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

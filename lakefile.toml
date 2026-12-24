@@ -1,0 +1,26 @@
+name = "GrhClaim"
+defaultTargets = ["Claim", "ClaimProof"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# OpenAI's Lean proof of ERH (Dedekind zeta of every number field; RH; GRH for Dirichlet, Hecke and Artin
+# L-functions), ported to Lean/Mathlib v4.36.0 and the module system by markprizmic1-source; registered on Palomar
+# as PALOMAR-2026-12-15-000073. Reached only from ClaimProof, never from Claim (Palomar 2.4).
+[[require]]
+name = "Artin"
+git = "https://github.com/markprizmic1-source/artin-lean"
+rev = "2d3fe54851211576235cba6c82e85b45a2ba8dda"
+
+[[lean_lib]]
+name = "Claim"
+roots = ["Claim"]
+
+[[lean_lib]]
+name = "ClaimProof"
+roots = ["ClaimProof"]
